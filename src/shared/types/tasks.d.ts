@@ -9,11 +9,11 @@ interface Column {
   tasks: Task[];
 }
 
-type Columns = Record<string, Column>;
+// type Columns = Record<string, Column>;
 
-type Tasks = Columns & {
-  todo?: Column;
-  doing?: Column;
+type Tasks = {
+  create: Column;
+  reorder: Column;
 };
 
 type ITask = Task;

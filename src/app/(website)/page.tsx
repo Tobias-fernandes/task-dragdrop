@@ -15,7 +15,10 @@ const Home: React.FC = () => {
         {handleGoodMorning()}!
       </h1>
       <Button size={"lg"} className="text-lg md:text-1xl" asChild>
-        <Link href="/dragdrop">Access your tasks</Link>
+        <Link href="/dragdrop">Access your tasks (without socket)</Link>
+      </Button>
+      <Button size={"lg"} className="text-lg md:text-1xl" asChild>
+        <Link href="/dnd">Access your tasks (with socket)</Link>
       </Button>
     </div>
   );

@@ -46,7 +46,7 @@ const ModalCreateColumn: React.FC<IModalCreateColumn> = ({
   ...props
 }) => {
   const {
-    actions: { createColumn },
+    actions: {},
   } = useTaskStore();
 
   const [newColumnName, setNewColumnName] = useState<string>("");
@@ -54,7 +54,7 @@ const ModalCreateColumn: React.FC<IModalCreateColumn> = ({
 
   const handleCreateColumn = () => {
     try {
-      createColumn(newColumnName);
+      // createColumn(newColumnName);
       setNewColumnName("");
       setDialog(false);
       toast.success("Task has been created");
@@ -108,7 +108,7 @@ const ModalCreateColumn: React.FC<IModalCreateColumn> = ({
 const DraggableColumns: React.FC = () => {
   const {
     state: { tasks },
-    actions: { addTask, reorderTasks, clearTasks, removeTask, removeColumn },
+    actions: { addTask, reorderTasks, clearTasks, removeTask },
   } = useTaskStore();
 
   const [search, setSearch] = useState<string>("");
@@ -204,7 +204,7 @@ const DraggableColumns: React.FC = () => {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => removeColumn(column.id)}
+                            // onClick={() => removeColumn(column.id)}
                             className="absolute md:group-hover:flex right-2 -top-2 p-0 max-md:text-red-500 md:hover:text-red-500"
                           >
                             <X />

@@ -7,12 +7,33 @@ const initialTasks = initialTasksData;
 
 const useTaskStore = create<ITaskState>((set) => ({
   state: {
-    tasks: initialTasks,
+    tasks: {
+      create: {
+        id: "create",
+        title: "Create",
+        tasks: [],
+      },
+      reorder: {
+        id: "reorder",
+        title: "Reorder",
+        tasks: [],
+      },
+    } as ITasks,
+    search: "",
   },
   actions: {
-    setTasks: (tasks: ITasks) =>
-      set(() => ({
+    setSearch: (search: string) =>
+      set((state) => ({
         state: {
+          ...state.state,
+          search,
+        },
+      })),
+
+    setTasks: (tasks: ITasks) =>
+      set((state) => ({
+        state: {
+          ...state.state,
           tasks,
         },
       })),
@@ -105,62 +126,12 @@ const useTaskStore = create<ITaskState>((set) => ({
       })),
 
     clearTasks: () =>
-      set(() => ({
+      set((state) => ({
         state: {
-          tasks: {},
+          ...state.state,
+          tasks: initialTasks,
         },
       })),
-
-    createColumn: (title, id = `column-${Date.now()}`) =>
-      set((state) => {
-        if (!title) {
-          throw new Error("Name is required to create a column");
-        }
-        return {
-          state: {
-            ...state.state,
-            tasks: {
-              ...state.state.tasks,
-              [id]: {
-                id,
-                title,
-                tasks: [],
-              },
-            },
-          },
-        };
-      }),
-
-    reorderColumns: (startIndex, endIndex) =>
-      set((state) => {
-        const columns = Object.values(state.state.tasks);
-        const [removed] = columns.splice(startIndex, 1);
-        columns.splice(endIndex, 0, removed);
-
-        const newTasksOrder: ITasks = {};
-        columns.forEach((col) => {
-          newTasksOrder[col.id] = col;
-        });
-
-        return {
-          state: {
-            ...state.state,
-            tasks: newTasksOrder,
-          },
-        };
-      }),
-
-    removeColumn: (columnId: string) =>
-      set((state) => {
-        const updatedTasks = { ...state.state.tasks };
-        delete updatedTasks[columnId];
-        return {
-          state: {
-            ...state.state,
-            tasks: updatedTasks,
-          },
-        };
-      }),
   },
 }));
 
